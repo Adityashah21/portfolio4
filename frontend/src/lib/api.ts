@@ -14,60 +14,51 @@ export const initialPortfolioData: PortfolioData = {
     {
       id: "rescrafted-mern-marketplace",
       title: "ResCrafted — Recycled Items Marketplace",
-      description: "Full-stack MERN e-commerce marketplace for buying and selling recycled/second-hand products supporting 100+ listings. Features JWT authentication, product search & multi-category filtering, 10+ RESTful APIs, and comprehensive CRUD with image uploads.",
-      tech: [
-        "React.js",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "Tailwind CSS",
-        "JWT",
-        "REST API"
-      ],
-      live_url: "https://github.com/Adityashah21/ResCrafted",
-      repo_url: "https://github.com/Adityashah21/ResCrafted",
+      description:
+        "Full-stack MERN marketplace for buying and selling recycled/second-hand products supporting 100+ listings. Features JWT authentication, product search & multi-category filtering, 10+ RESTful APIs, and CRUD with image uploads.",
+      tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Tailwind CSS", "JWT", "REST APIs"],
+      live_url: "https://rescrafted-frontend.vercel.app/",
+      repo_url: "https://github.com/Adityashah21/rescrafted_frontend",
       image_url: null,
       sort_order: 1,
-      created_at: "2026-10-18T15:38:36.782834+00:00"
+      created_at: "2026-10-18T15:38:36.782834+00:00",
     },
     {
       id: "warmspace-wellness-platform",
       title: "WarmSpace — Emotional Wellness Platform",
-      description: "Deployed full-stack MERN emotional wellness platform featuring anonymous community interactions, digital journaling, peer badge system, and real-time bidirectional messaging powered by Socket.IO with JWT session security.",
-      tech: [
-        "React.js",
-        "Node.js",
-        "Express.js",
-        "MongoDB",
-        "Socket.IO",
-        "JWT",
-        "Tailwind CSS"
-      ],
-      live_url: "https://github.com/Adityashah21/WarmSpace",
-      repo_url: "https://github.com/Adityashah21/WarmSpace",
+      description:
+        "Deployed full-stack MERN emotional wellness platform featuring anonymous community interactions, digital journaling, peer badge system, and real-time bidirectional messaging powered by Socket.IO with JWT session security.",
+      tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Socket.IO", "JWT", "Tailwind CSS"],
+      live_url: "https://warmspacefrontend.vercel.app/?v=1",
+      repo_url: null,
       image_url: null,
       sort_order: 2,
-      created_at: "2026-10-18T16:00:00.000000+00:00"
+      created_at: "2026-10-18T16:00:00.000000+00:00",
     },
     {
-      id: "webslinger-questfolio",
-      title: "Web-Slinger Questfolio & Admin System",
-      description: "Gamified full-stack developer portfolio and content management control room. Engineered with React 18, TypeScript, Tailwind CSS, and a Node/Express backend with JWT authentication and file upload pipelines.",
-      tech: [
-        "React.js",
-        "TypeScript",
-        "Node.js",
-        "Express.js",
-        "Tailwind CSS",
-        "JWT",
-        "Multer"
-      ],
-      live_url: "https://github.com/Adityashah21",
-      repo_url: "https://github.com/Adityashah21",
+      id: "gniot-grievance-system",
+      title: "GNIOT Grievance Redressal System",
+      description:
+        "Role-based grievance management platform connecting students, department officers, and administrators with AI/NLP-assisted complaint analysis, routing suggestions, and voice-based reporting in progress.",
+      tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Machine Learning", "REST APIs"],
+      live_url: null,
+      repo_url: "https://github.com/Adityashah21/Gniot-grievance-system",
       image_url: null,
       sort_order: 3,
-      created_at: "2026-10-18T17:00:00.000000+00:00"
-    }
+      created_at: "2026-10-18T17:00:00.000000+00:00",
+    },
+    {
+      id: "dine-shop-ai",
+      title: "Dine-Shop-AI — Multi-Tenant QR Ordering Platform",
+      description:
+        "Multi-tenant QR-based digital café and restaurant SaaS platform with unique QR storefronts, customizable themes, Razorpay payments, real-time order dashboard, and ML demand prediction using Python and scikit-learn.",
+      tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Python", "scikit-learn", "Razorpay", "JWT"],
+      live_url: "https://dine-shop-ai.vercel.app/",
+      repo_url: "https://github.com/Adityashah21/Dine-Shop-AI",
+      image_url: null,
+      sort_order: 4,
+      created_at: "2026-10-18T18:00:00.000000+00:00",
+    },
   ],
   skills: [],
   certifications: [

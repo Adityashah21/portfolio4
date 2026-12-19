@@ -4,13 +4,11 @@ import { getImageUrl } from "../lib/api";
 import { Navbar } from "../components/Navbar";
 import { Hero } from "../components/Hero";
 import { AboutSection } from "../components/AboutSection";
-import { ProjectsSection } from "../components/ProjectsSection";
 import { SkillsSection } from "../components/SkillsSection";
-import { JourneySection } from "../components/JourneySection";
-import { CertificationsSection } from "../components/CertificationsSection";
-import { PlaybookSection } from "../components/PlaybookSection";
-import { InterestsSection } from "../components/InterestsSection";
-import { NextQuestSection } from "../components/NextQuestSection";
+import { ProjectsSection } from "../components/ProjectsSection";
+import { AchievementsSection } from "../components/AchievementsSection";
+import { EducationSection } from "../components/EducationSection";
+import { ContactSection } from "../components/ContactSection";
 import { Footer } from "../components/Footer";
 
 interface PortfolioProps {
@@ -22,10 +20,18 @@ export const Portfolio: React.FC<PortfolioProps> = ({
   data,
   onNavigateAdmin,
 }) => {
-  const totalXp = data.skills.reduce((acc, s) => acc + s.level, 0);
-
   useEffect(() => {
-    // Scroll reveal observer
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const revealElements = document.querySelectorAll("[data-reveal]");
+
+    if (prefersReducedMotion || typeof IntersectionObserver === "undefined") {
+      revealElements.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
@@ -35,10 +41,9 @@ export const Portfolio: React.FC<PortfolioProps> = ({
           }
         });
       },
-      { threshold: 0.08 }
+      { threshold: 0.08, rootMargin: "0px 0px -40px 0px" }
     );
 
-    const revealElements = document.querySelectorAll("[data-reveal]");
     revealElements.forEach((el) => {
       el.classList.add("reveal-ready");
       observer.observe(el);
@@ -52,23 +57,18 @@ export const Portfolio: React.FC<PortfolioProps> = ({
   const resumeUrl = getImageUrl(data.resume_url || "/resume.pdf");
 
   return (
-    <main className="min-h-screen">
-      <Navbar totalXp={totalXp} />
-      <Hero resumeUrl={resumeUrl} />
-      <AboutSection
-        projectsCount={data.projects.length}
-        skillsCount={data.skills.length}
-        achievementsCount={data.certifications.length}
-        resumeUrl={resumeUrl}
-      />
-      <ProjectsSection projects={data.projects} />
-      <SkillsSection skills={data.skills} totalXp={totalXp} />
-      <JourneySection />
-      <CertificationsSection certifications={data.certifications} />
-      <PlaybookSection />
-      <InterestsSection interests={data.interests} />
-      <NextQuestSection />
+    <div className="min-h-screen bg-[#09090b] text-zinc-100">
+      <Navbar resumeUrl={resumeUrl} />
+      <main>
+        <Hero resumeUrl={resumeUrl} />
+        <AboutSection />
+        <SkillsSection skills={data.skills} />
+        <ProjectsSection projects={data.projects} />
+        <AchievementsSection certifications={data.certifications} />
+        <EducationSection />
+        <ContactSection />
+      </main>
       <Footer onNavigateAdmin={onNavigateAdmin} resumeUrl={resumeUrl} />
-    </main>
+    </div>
   );
 };

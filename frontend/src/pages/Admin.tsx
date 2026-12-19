@@ -17,7 +17,20 @@ import {
   getImageUrl,
 } from "../lib/api";
 import { toast } from "sonner";
-import { Trash2, Upload, CheckCircle2, FileText, FileUp, ExternalLink, Download, Pencil, X } from "lucide-react";
+import {
+  Trash2,
+  Upload,
+  CheckCircle2,
+  FileText,
+  FileUp,
+  ExternalLink,
+  Download,
+  Pencil,
+  X,
+  ArrowLeft,
+  LogOut,
+  Shield,
+} from "lucide-react";
 
 interface AdminProps {
   data: PortfolioData;
@@ -53,9 +66,10 @@ const tableConfigs: Record<PortfolioTable, TableConfig> = {
     fields: [
       { key: "name", label: "Skill" },
       { key: "category", label: "Category" },
-      { key: "level", label: "Level 0-100", type: "number" },
+      { key: "level", label: "Proficiency 0-100 (optional)", type: "number" },
     ],
-    display: (item) => `${item.name} · LV ${item.level}`,
+    display: (item) =>
+      item.category ? `${item.name} · ${item.category}` : String(item.name),
   },
   certifications: {
     title: "Certifications",
@@ -64,17 +78,17 @@ const tableConfigs: Record<PortfolioTable, TableConfig> = {
       { key: "issuer", label: "Issuer" },
       { key: "issued_on", label: "Date (e.g. Mar 2026)" },
       { key: "credential_url", label: "Credential link" },
-      { key: "image_url", label: "Certificate Image / Document (Upload or URL)" },
+      { key: "image_url", label: "Certificate Image / PDF (Upload or URL)" },
     ],
     display: (item) => `${item.title} — ${item.issuer}`,
   },
   interests: {
-    title: "Interests",
+    title: "Focus Areas",
     fields: [
-      { key: "name", label: "Interest" },
-      { key: "emoji", label: "Emoji" },
+      { key: "name", label: "Topic" },
+      { key: "emoji", label: "Icon / Emoji (optional)" },
     ],
-    display: (item) => `${item.emoji} ${item.name}`,
+    display: (item) => `${item.emoji ? item.emoji + " " : ""}${item.name}`,
   },
 };
 
@@ -113,11 +127,11 @@ export const Admin: React.FC<AdminProps> = ({
       if (authMode === "in") {
         const res = await login(email, password);
         setCurrentUser(res.user);
-        toast.success("Welcome back, Commander!");
+        toast.success("Signed in successfully.");
       } else {
         const res = await register(email, password);
         setCurrentUser(res.user);
-        toast.success("Player created! Admin privileges granted.");
+        toast.success("Account created with admin access.");
       }
     } catch (err: any) {
       toast.error(err.message || "Authentication failed");
@@ -129,10 +143,13 @@ export const Admin: React.FC<AdminProps> = ({
   const handleSignOut = () => {
     clearAuthSession();
     setCurrentUser(null);
-    toast.info("Logged out.");
+    toast.info("Signed out.");
   };
 
-  const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>, key: string) => {
+  const handleFileUpload = async (
+    e: React.ChangeEvent<HTMLInputElement>,
+    key: string
+  ) => {
     const file = e.target.files?.[0];
     if (!file) return;
 
@@ -158,7 +175,7 @@ export const Admin: React.FC<AdminProps> = ({
     setUploadingResume(true);
     try {
       await updateResume(resumeFile || resumeUrlInput.trim());
-      toast.success("Resume updated successfully!");
+      toast.success("Resume updated successfully.");
       setResumeFile(null);
       setResumeUrlInput("");
       onRefresh();
@@ -186,7 +203,7 @@ export const Admin: React.FC<AdminProps> = ({
       }
     }
     setFormData(newForm);
-    window.scrollTo({ top: 150, behavior: "smooth" });
+    window.scrollTo({ top: 100, behavior: "smooth" });
   };
 
   const handleCancelEdit = () => {
@@ -199,9 +216,7 @@ export const Admin: React.FC<AdminProps> = ({
     if (activeTab === "resume") return;
     const config = tableConfigs[activeTab];
     const items = data[activeTab] || [];
-    const payload: any = editingId ? {} : {
-      sort_order: items.length + 1,
-    };
+    const payload: any = editingId ? {} : { sort_order: items.length + 1 };
 
     for (const f of config.fields) {
       const val = (formData[f.key] ?? "").trim();
@@ -209,7 +224,10 @@ export const Admin: React.FC<AdminProps> = ({
         payload[f.key] = Math.max(0, Math.min(100, Number(val) || 0));
       } else if (f.type === "list") {
         payload[f.key] = val
-          ? val.split(",").map((s) => s.trim()).filter(Boolean)
+          ? val
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean)
           : [];
       } else {
         payload[f.key] = val;
@@ -219,16 +237,18 @@ export const Admin: React.FC<AdminProps> = ({
     try {
       if (editingId) {
         await updateItem(activeTab, editingId, payload);
-        toast.success("Updated successfully!");
+        toast.success("Updated successfully.");
         setEditingId(null);
       } else {
         await addItem(activeTab, payload);
-        toast.success("Added successfully!");
+        toast.success("Added successfully.");
       }
       setFormData({});
       onRefresh();
     } catch (err: any) {
-      toast.error(err.message || (editingId ? "Failed to update item" : "Failed to add item"));
+      toast.error(
+        err.message || (editingId ? "Failed to update item" : "Failed to add item")
+      );
     }
   };
 
@@ -240,7 +260,7 @@ export const Admin: React.FC<AdminProps> = ({
         setEditingId(null);
         setFormData({});
       }
-      toast.success("Deleted!");
+      toast.success("Deleted.");
       onRefresh();
     } catch (err: any) {
       toast.error(err.message || "Failed to delete");
@@ -250,270 +270,375 @@ export const Admin: React.FC<AdminProps> = ({
   if (!isReady) return null;
 
   return (
-    <main className="mx-auto min-h-screen max-w-4xl px-4 py-10">
-      <div className="mb-8 flex items-center justify-between">
-        <h1 className="comic-title text-5xl text-primary">CONTROL ROOM</h1>
-        <div className="flex gap-3">
-          <Button
-            variant="comicBlue"
-            size="sm"
-            onClick={onNavigateHome}
-          >
-            View site
-          </Button>
-          {currentUser && (
-            <Button
-              variant="comicYellow"
-              size="sm"
-              onClick={handleSignOut}
-            >
-              Log out
-            </Button>
-          )}
-        </div>
-      </div>
+    <div className="min-h-screen bg-[#09090b] text-zinc-100">
+      <header className="border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-xl">
+        <div className="container-shell flex h-16 items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-blue-500/25 bg-blue-500/10 text-blue-400">
+              <Shield className="size-4" />
+            </span>
+            <div>
+              <h1 className="text-sm font-semibold tracking-tight text-zinc-100">
+                Portfolio Console
+              </h1>
+              <p className="text-[11px] text-zinc-500">
+                Content &amp; Resume Management
+              </p>
+            </div>
+          </div>
 
-      {!currentUser ? (
-        <form
-          onSubmit={handleAuth}
-          className="comic-panel mx-auto max-w-sm space-y-4 p-6"
-        >
-          <p className="font-pixel text-[10px] text-accent">
-            {authMode === "in" ? "INSERT COIN TO CONTINUE" : "CREATE PLAYER"}
-          </p>
-          <Input
-            type="email"
-            placeholder="Email"
-            required
-            autoComplete="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-          />
-          <Input
-            type="password"
-            placeholder="Password"
-            required
-            minLength={6}
-            autoComplete={authMode === "in" ? "current-password" : "new-password"}
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-          />
-          <Button
-            type="submit"
-            variant="comic"
-            className="w-full"
-            disabled={authLoading}
+          <div className="flex items-center gap-2">
+            <Button variant="outline" size="sm" onClick={onNavigateHome}>
+              <ArrowLeft className="size-3.5" />
+              <span>Back to Portfolio</span>
+            </Button>
+            {currentUser && (
+              <Button variant="ghost" size="sm" onClick={handleSignOut}>
+                <LogOut className="size-3.5" />
+                <span className="hidden sm:inline">Sign out</span>
+              </Button>
+            )}
+          </div>
+        </div>
+      </header>
+
+      <main className="container-shell py-10 md:py-14">
+        {!currentUser ? (
+          <form
+            onSubmit={handleAuth}
+            className="surface-card mx-auto mt-10 max-w-sm space-y-5 rounded-2xl p-7"
           >
-            {authMode === "in" ? "Log in" : "Sign up"}
-          </Button>
-          <button
-            type="button"
-            className="w-full text-xs text-muted-foreground hover:text-accent transition-colors"
-            onClick={() => setAuthMode(authMode === "in" ? "up" : "in")}
-          >
-            {authMode === "in"
-              ? "First time? Create the admin account"
-              : "Have an account? Log in"}
-          </button>
-          <p className="text-[11px] text-muted-foreground">
-            The very first account created becomes the only admin.
-          </p>
-        </form>
-      ) : (
-        <div>
-          <div className="mb-6 flex flex-wrap gap-2">
-            {(Object.keys(tableConfigs) as PortfolioTable[]).map((tab) => (
+            <div>
+              <p className="font-mono text-xs uppercase tracking-widest text-blue-400">
+                Admin Access
+              </p>
+              <h2 className="mt-2 text-xl font-semibold tracking-tight text-zinc-100">
+                {authMode === "in" ? "Sign in to manage content" : "Create admin account"}
+              </h2>
+              <p className="mt-1 text-xs text-zinc-500">
+                Manage projects, certifications, skills, and your public resume.
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              <div className="space-y-1.5">
+                <label htmlFor="admin-email" className="text-xs font-medium text-zinc-300">
+                  Email
+                </label>
+                <Input
+                  id="admin-email"
+                  type="email"
+                  placeholder="name@example.com"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label htmlFor="admin-password" className="text-xs font-medium text-zinc-300">
+                  Password
+                </label>
+                <Input
+                  id="admin-password"
+                  type="password"
+                  placeholder="••••••••"
+                  required
+                  minLength={6}
+                  autoComplete={authMode === "in" ? "current-password" : "new-password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </div>
+            </div>
+
+            <Button
+              type="submit"
+              variant="primary"
+              className="w-full"
+              disabled={authLoading}
+            >
+              {authLoading
+                ? "Please wait..."
+                : authMode === "in"
+                ? "Sign in"
+                : "Create account"}
+            </Button>
+
+            <button
+              type="button"
+              className="w-full text-center text-xs text-zinc-400 transition-colors hover:text-zinc-200"
+              onClick={() => setAuthMode(authMode === "in" ? "up" : "in")}
+            >
+              {authMode === "in"
+                ? "First time? Create the admin account"
+                : "Already have an account? Sign in"}
+            </button>
+          </form>
+        ) : (
+          <div className="space-y-8">
+            {/* Navigation tabs */}
+            <div className="flex flex-wrap items-center gap-2 border-b border-white/[0.08] pb-4">
+              {(Object.keys(tableConfigs) as PortfolioTable[]).map((tab) => (
+                <Button
+                  key={tab}
+                  variant={activeTab === tab ? "default" : "ghost"}
+                  size="sm"
+                  onClick={() => {
+                    setActiveTab(tab);
+                    setEditingId(null);
+                    setFormData({});
+                  }}
+                >
+                  {tableConfigs[tab].title}
+                </Button>
+              ))}
               <Button
-                key={tab}
-                variant={activeTab === tab ? "comic" : "comicBlue"}
+                variant={activeTab === "resume" ? "primary" : "ghost"}
                 size="sm"
                 onClick={() => {
-                  setActiveTab(tab);
+                  setActiveTab("resume");
                   setEditingId(null);
                   setFormData({});
                 }}
               >
-                {tableConfigs[tab].title}
+                <FileText className="size-3.5" />
+                <span>Resume</span>
               </Button>
-            ))}
-            <Button
-              variant={activeTab === "resume" ? "comic" : "comicYellow"}
-              size="sm"
-              onClick={() => {
-                setActiveTab("resume");
-                setEditingId(null);
-                setFormData({});
-              }}
-            >
-              📄 Resume
-            </Button>
-          </div>
+            </div>
 
-          {activeTab === "resume" ? (
-            <div className="comic-panel space-y-6 p-6">
-              <div className="border-b-2 border-ink pb-4">
-                <p className="font-pixel text-xs text-accent">RESUME CONTROL & UPLINK</p>
-                <h2 className="font-comic text-2xl tracking-wide mt-1">Manage Public Resume</h2>
-                <p className="text-sm text-muted-foreground mt-1">
-                  Upload a new PDF resume or enter a document URL. All &quot;Download Resume&quot; buttons across the portfolio will automatically serve this version.
-                </p>
-              </div>
+            {activeTab === "resume" ? (
+              <div className="surface-card space-y-6 rounded-2xl p-6 sm:p-8">
+                <div className="border-b border-white/[0.08] pb-5">
+                  <p className="font-mono text-xs uppercase tracking-widest text-blue-400">
+                    Resume Management
+                  </p>
+                  <h2 className="mt-1.5 text-xl font-semibold tracking-tight text-zinc-100">
+                    Manage Public Resume
+                  </h2>
+                  <p className="mt-1 text-sm text-zinc-400">
+                    Upload a new PDF resume or enter a direct document URL. All Download Resume buttons across the portfolio serve this version.
+                  </p>
+                </div>
 
-              {/* Current Active Resume Card */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 rounded-sm border-2 border-ink bg-muted/40 p-4">
-                <div className="min-w-0 flex-1">
-                  <span className="font-pixel text-[9px] text-accent uppercase">Currently Deployed Resume</span>
-                  <div className="mt-1 flex items-center gap-2">
-                    <FileText className="size-5 text-accent shrink-0" />
-                    <span className="font-bold text-sm truncate">
-                      {data.resume_url || "/resume.pdf"}
+                {/* Current Active Resume */}
+                <div className="flex flex-col justify-between gap-4 rounded-xl border border-white/[0.08] bg-white/[0.02] p-4 sm:flex-row sm:items-center">
+                  <div className="min-w-0 flex-1">
+                    <span className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                      Current Active Resume
                     </span>
-                    <span className="border border-ink bg-accent/20 px-2 py-0.5 font-pixel text-[8px] text-accent shrink-0">
-                      {data.resume_url ? "CUSTOM ACTIVE" : "DEFAULT ACTIVE"}
-                    </span>
+                    <div className="mt-1.5 flex items-center gap-2.5">
+                      <FileText className="size-4 shrink-0 text-blue-400" />
+                      <span className="truncate text-sm font-medium text-zinc-100">
+                        {data.resume_url || "/resume.pdf"}
+                      </span>
+                      <span className="shrink-0 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-400">
+                        {data.resume_url && data.resume_url !== "/resume.pdf"
+                          ? "Custom"
+                          : "Default"}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-2 shrink-0">
+                    <Button asChild variant="outline" size="sm">
+                      <a
+                        href={getImageUrl(data.resume_url || "/resume.pdf")}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <ExternalLink className="size-3.5" />
+                        <span>Preview</span>
+                      </a>
+                    </Button>
+                    <Button asChild variant="secondary" size="sm">
+                      <a
+                        href={getImageUrl(data.resume_url || "/resume.pdf")}
+                        download="Aditya_Shah_Resume.pdf"
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <Download className="size-3.5" />
+                        <span>Download</span>
+                      </a>
+                    </Button>
+                    {data.resume_url && data.resume_url !== "/resume.pdf" && (
+                      <Button
+                        type="button"
+                        variant="destructive"
+                        size="sm"
+                        onClick={async () => {
+                          await resetResume();
+                          toast.success("Resume reset to default (/resume.pdf)");
+                          onRefresh();
+                        }}
+                      >
+                        Reset Default
+                      </Button>
+                    )}
                   </div>
                 </div>
-                <div className="flex gap-2 shrink-0">
-                  <Button asChild variant="comicBlue" size="sm">
-                    <a
-                      href={getImageUrl(data.resume_url || "/resume.pdf")}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5"
-                    >
-                      <ExternalLink className="size-3.5" />
-                      <span>Preview</span>
-                    </a>
-                  </Button>
-                  <Button asChild variant="comicYellow" size="sm">
-                    <a
-                      href={getImageUrl(data.resume_url || "/resume.pdf")}
-                      download="Aditya_Shah_Resume.pdf"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-1.5"
-                    >
-                      <Download className="size-3.5" />
-                      <span>Download</span>
-                    </a>
-                  </Button>
-                  {data.resume_url && data.resume_url !== "/resume.pdf" && (
-                    <Button
-                      type="button"
-                      variant="comic"
-                      size="sm"
-                      onClick={async () => {
-                        await resetResume();
-                        toast.success("Resume reset to default (/resume.pdf)");
-                        onRefresh();
+
+                {/* Upload Form */}
+                <form onSubmit={handleResumeUpload} className="space-y-5">
+                  <div className="relative rounded-xl border border-dashed border-white/15 bg-white/[0.02] p-8 text-center transition-colors hover:border-blue-500/40 hover:bg-blue-500/[0.03]">
+                    <input
+                      type="file"
+                      accept=".pdf,application/pdf"
+                      className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+                      onChange={(e) => {
+                        const file = e.target.files?.[0];
+                        if (file) {
+                          setResumeFile(file);
+                          setResumeUrlInput("");
+                        }
                       }}
-                    >
-                      Reset Default
-                    </Button>
-                  )}
-                </div>
-              </div>
+                    />
+                    <div className="pointer-events-none flex flex-col items-center justify-center gap-2">
+                      <FileUp className="size-7 text-blue-400" />
+                      <span className="text-sm font-medium text-zinc-200">
+                        {resumeFile
+                          ? resumeFile.name
+                          : "Click or drag & drop a PDF resume"}
+                      </span>
+                      <span className="text-xs text-zinc-500">
+                        {resumeFile
+                          ? `${(resumeFile.size / 1024).toFixed(1)} KB — Ready to upload`
+                          : "PDF documents up to 15 MB"}
+                      </span>
+                    </div>
+                  </div>
 
-              {/* Upload Form */}
-              <form onSubmit={handleResumeUpload} className="space-y-4">
-                <p className="font-pixel text-[10px] text-accent">UPLOAD NEW RESUME (PDF)</p>
+                  <div className="flex items-center gap-3">
+                    <div className="h-px flex-1 bg-white/[0.08]" />
+                    <span className="font-mono text-[10px] uppercase tracking-widest text-zinc-500">
+                      Or direct URL
+                    </span>
+                    <div className="h-px flex-1 bg-white/[0.08]" />
+                  </div>
 
-                {/* File Drop/Select Area */}
-                <div className="relative border-2 border-dashed border-ink bg-background p-6 text-center hover:bg-muted/20 transition-colors">
-                  <input
-                    type="file"
-                    accept=".pdf,application/pdf"
-                    className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                  <Input
+                    type="url"
+                    placeholder="https://res.cloudinary.com/... or https://drive.google.com/..."
+                    value={resumeUrlInput}
                     onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) {
-                        setResumeFile(file);
-                        setResumeUrlInput("");
-                      }
+                      setResumeUrlInput(e.target.value);
+                      if (e.target.value) setResumeFile(null);
                     }}
                   />
-                  <div className="flex flex-col items-center justify-center gap-2 pointer-events-none">
-                    <FileUp className="size-8 text-accent animate-bounce" />
-                    <span className="font-comic text-lg">
-                      {resumeFile ? resumeFile.name : "Click or Drag & Drop a PDF Resume"}
-                    </span>
-                    <span className="text-xs text-muted-foreground">
-                      {resumeFile
-                        ? `${(resumeFile.size / 1024).toFixed(1)} KB — Ready to upload`
-                        : "Supports PDF documents up to 15MB"}
-                    </span>
-                  </div>
-                </div>
 
-                <div className="flex items-center gap-3">
-                  <div className="h-px flex-1 bg-border" />
-                  <span className="font-pixel text-[9px] text-muted-foreground">OR ENTER DIRECT URL</span>
-                  <div className="h-px flex-1 bg-border" />
-                </div>
-
-                <Input
-                  type="url"
-                  placeholder="https://drive.google.com/... or https://res.cloudinary.com/..."
-                  value={resumeUrlInput}
-                  onChange={(e) => {
-                    setResumeUrlInput(e.target.value);
-                    if (e.target.value) setResumeFile(null);
-                  }}
-                />
-
-                <Button
-                  type="submit"
-                  variant="comic"
-                  className="w-full"
-                  disabled={uploadingResume || (!resumeFile && !resumeUrlInput.trim())}
+                  <Button
+                    type="submit"
+                    variant="primary"
+                    size="lg"
+                    className="w-full"
+                    disabled={uploadingResume || (!resumeFile && !resumeUrlInput.trim())}
+                  >
+                    {uploadingResume ? "Uploading & Updating..." : "Save & Update Resume"}
+                  </Button>
+                </form>
+              </div>
+            ) : (
+              <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
+                {/* Form panel */}
+                <form
+                  onSubmit={handleSaveItem}
+                  className="surface-card h-fit space-y-4 rounded-2xl p-6"
                 >
-                  {uploadingResume ? "UPLOADING & DEPLOYING RESUME..." : "SAVE & DEPLOY RESUME"}
-                </Button>
-              </form>
-            </div>
-          ) : (
-            <div className="grid gap-6 md:grid-cols-2">
-              <form
-                onSubmit={handleSaveItem}
-                className="comic-panel space-y-3 p-5"
-              >
-                <div className="flex items-center justify-between">
-                  <p className="font-pixel text-[10px] text-accent">
-                    {editingId ? "EDIT" : "ADD"} {tableConfigs[activeTab as PortfolioTable].title.toUpperCase()}
-                  </p>
-                  {editingId && (
-                    <button
-                      type="button"
-                      onClick={handleCancelEdit}
-                      className="inline-flex items-center gap-1 font-pixel text-[9px] text-muted-foreground hover:text-foreground transition-colors"
-                    >
-                      <X className="size-3" /> CANCEL
-                    </button>
-                  )}
-                </div>
-                {tableConfigs[activeTab as PortfolioTable].fields.map((field) => {
-                  if (field.type === "textarea") {
-                    return (
-                      <Textarea
-                        key={field.key}
-                        placeholder={field.label}
-                        value={formData[field.key] ?? ""}
-                        onChange={(e) =>
-                          setFormData({
-                            ...formData,
-                            [field.key]: e.target.value,
-                          })
-                        }
-                      />
-                    );
-                  }
+                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                    <h2 className="text-sm font-semibold text-zinc-100">
+                      {editingId ? "Edit" : "Add"}{" "}
+                      {tableConfigs[activeTab as PortfolioTable].title}
+                    </h2>
+                    {editingId && (
+                      <button
+                        type="button"
+                        onClick={handleCancelEdit}
+                        className="inline-flex items-center gap-1 text-xs text-zinc-400 transition-colors hover:text-zinc-100"
+                      >
+                        <X className="size-3.5" />
+                        <span>Cancel</span>
+                      </button>
+                    )}
+                  </div>
 
-                  if (field.key === "image_url") {
+                  {tableConfigs[activeTab as PortfolioTable].fields.map((field) => {
+                    if (field.type === "textarea") {
+                      return (
+                        <div key={field.key} className="space-y-1.5">
+                          <label className="text-xs text-zinc-400">
+                            {field.label}
+                          </label>
+                          <Textarea
+                            placeholder={field.label}
+                            value={formData[field.key] ?? ""}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                [field.key]: e.target.value,
+                              })
+                            }
+                          />
+                        </div>
+                      );
+                    }
+
+                    if (field.key === "image_url") {
+                      return (
+                        <div key={field.key} className="space-y-1.5">
+                          <label className="text-xs text-zinc-400">
+                            {field.label}
+                          </label>
+                          <Input
+                            type="text"
+                            placeholder="https://... or upload below"
+                            value={formData[field.key] ?? ""}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                [field.key]: e.target.value,
+                              })
+                            }
+                          />
+                          <div className="flex items-center justify-between pt-1 text-xs">
+                            <label className="inline-flex cursor-pointer items-center gap-1.5 font-medium text-blue-400 hover:text-blue-300">
+                              <Upload className="size-3.5" />
+                              <span>Upload file</span>
+                              <input
+                                type="file"
+                                accept="image/*,.pdf"
+                                className="hidden"
+                                disabled={uploading}
+                                onChange={(e) => handleFileUpload(e, field.key)}
+                              />
+                            </label>
+                            {uploading && (
+                              <span className="font-mono text-[11px] text-zinc-400 animate-pulse">
+                                Uploading...
+                              </span>
+                            )}
+                            {formData[field.key] && !uploading && (
+                              <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400">
+                                <CheckCircle2 className="size-3.5" /> Attached
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      );
+                    }
+
                     return (
                       <div key={field.key} className="space-y-1.5">
+                        <label className="text-xs text-zinc-400">
+                          {field.label}
+                        </label>
                         <Input
-                          type="text"
+                          type={field.type === "number" ? "number" : "text"}
                           placeholder={field.label}
+                          required={
+                            field ===
+                            tableConfigs[activeTab as PortfolioTable].fields[0]
+                          }
                           value={formData[field.key] ?? ""}
                           onChange={(e) =>
                             setFormData({
@@ -522,110 +647,80 @@ export const Admin: React.FC<AdminProps> = ({
                             })
                           }
                         />
-                        <div className="flex items-center justify-between text-xs px-1">
-                          <label className="inline-flex items-center gap-1.5 cursor-pointer font-pixel text-[9px] text-accent hover:underline">
-                            <Upload className="size-3.5" />
-                            <span>UPLOAD FILE</span>
-                            <input
-                              type="file"
-                              accept="image/*,.pdf"
-                              className="hidden"
-                              disabled={uploading}
-                              onChange={(e) => handleFileUpload(e, field.key)}
-                            />
-                          </label>
-                          {uploading && (
-                            <span className="font-pixel text-[8px] text-xp animate-pulse">
-                              UPLOADING...
-                            </span>
-                          )}
-                          {formData[field.key] && !uploading && (
-                            <span className="inline-flex items-center gap-1 font-pixel text-[8px] text-xp">
-                              <CheckCircle2 className="size-3" /> ATTACHED
-                            </span>
-                          )}
-                        </div>
                       </div>
                     );
-                  }
+                  })}
 
-                  return (
-                    <Input
-                      key={field.key}
-                      type={field.type === "number" ? "number" : "text"}
-                      placeholder={field.label}
-                      required={field === tableConfigs[activeTab as PortfolioTable].fields[0]}
-                      value={formData[field.key] ?? ""}
-                      onChange={(e) =>
-                        setFormData({
-                          ...formData,
-                          [field.key]: e.target.value,
-                        })
-                      }
-                    />
-                  );
-                })}
-                {editingId ? (
-                  <div className="flex gap-2 pt-1">
-                    <Button type="submit" variant="comic" className="flex-1">
-                      Save Changes
-                    </Button>
-                    <Button
-                      type="button"
-                      variant="comicYellow"
-                      onClick={handleCancelEdit}
-                    >
-                      Cancel
-                    </Button>
-                  </div>
-                ) : (
-                  <Button type="submit" variant="comic" className="w-full">
-                    Add
-                  </Button>
-                )}
-              </form>
-
-              <div className="space-y-3">
-                {((data[activeTab as PortfolioTable] || []) as any[]).map((item: any) => (
-                  <div
-                    key={String(item.id)}
-                    className={`comic-panel flex items-center justify-between gap-3 p-3 transition-colors ${
-                      editingId === String(item.id) ? "border-primary bg-primary/10 ring-2 ring-primary" : ""
-                    }`}
-                  >
-                    <span className="truncate">
-                      {tableConfigs[activeTab as PortfolioTable].display(item)}
-                    </span>
-                    <div className="flex items-center gap-2 shrink-0">
-                      <Button
-                        variant={editingId === String(item.id) ? "comicYellow" : "comicBlue"}
-                        size="icon"
-                        aria-label="Edit"
-                        title="Edit item"
-                        onClick={() => handleStartEdit(item)}
-                      >
-                        <Pencil className="size-4" />
+                  {editingId ? (
+                    <div className="flex gap-2 pt-2">
+                      <Button type="submit" variant="primary" className="flex-1">
+                        Save Changes
                       </Button>
                       <Button
-                        variant="comic"
-                        size="icon"
-                        aria-label="Delete"
-                        title="Delete item"
-                        onClick={() => handleDeleteItem(String(item.id))}
+                        type="button"
+                        variant="outline"
+                        onClick={handleCancelEdit}
                       >
-                        <Trash2 className="size-4" />
+                        Cancel
                       </Button>
                     </div>
-                  </div>
-                ))}
-                {((data[activeTab as PortfolioTable] || []) as any[]).length === 0 && (
-                  <p className="text-muted-foreground">Nothing here yet.</p>
-                )}
+                  ) : (
+                    <Button type="submit" variant="primary" className="w-full mt-2">
+                      Add {tableConfigs[activeTab as PortfolioTable].title.slice(0, -1)}
+                    </Button>
+                  )}
+                </form>
+
+                {/* Items list */}
+                <div className="space-y-3">
+                  {((data[activeTab as PortfolioTable] || []) as any[]).map(
+                    (item: any) => (
+                      <div
+                        key={String(item.id)}
+                        className={`surface-card flex items-center justify-between gap-4 rounded-xl p-4 transition-colors ${
+                          editingId === String(item.id)
+                            ? "border-blue-500/60 bg-blue-500/[0.06]"
+                            : ""
+                        }`}
+                      >
+                        <span className="truncate text-sm font-medium text-zinc-200">
+                          {tableConfigs[activeTab as PortfolioTable].display(item)}
+                        </span>
+                        <div className="flex shrink-0 items-center gap-1.5">
+                          <Button
+                            variant="outline"
+                            size="icon"
+                            aria-label="Edit"
+                            title="Edit item"
+                            onClick={() => handleStartEdit(item)}
+                          >
+                            <Pencil className="size-3.5" />
+                          </Button>
+                          <Button
+                            variant="destructive"
+                            size="icon"
+                            aria-label="Delete"
+                            title="Delete item"
+                            onClick={() => handleDeleteItem(String(item.id))}
+                          >
+                            <Trash2 className="size-3.5" />
+                          </Button>
+                        </div>
+                      </div>
+                    )
+                  )}
+                  {((data[activeTab as PortfolioTable] || []) as any[]).length ===
+                    0 && (
+                    <div className="surface-card rounded-xl p-8 text-center text-sm text-zinc-500">
+                      No items yet. Use the form to add your first entry.
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
-          )}
-        </div>
-      )}
-    </main>
+            )}
+          </div>
+        )}
+      </main>
+    </div>
   );
 };

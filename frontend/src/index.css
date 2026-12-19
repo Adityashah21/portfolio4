@@ -3,234 +3,135 @@
 @tailwind utilities;
 
 :root {
-  --radius: 0.25rem;
-  --background: oklch(14% 0.03 265);
-  --foreground: oklch(97% 0.01 90);
-  --card: oklch(20% 0.05 265);
-  --card-foreground: oklch(97% 0.01 90);
-  --popover: oklch(20% 0.05 265);
-  --popover-foreground: oklch(97% 0.01 90);
-  --primary: oklch(60% 0.23 27);
-  --primary-foreground: oklch(98% 0 0);
-  --secondary: oklch(52% 0.2 262);
-  --secondary-foreground: oklch(98% 0 0);
-  --muted: oklch(25% 0.05 265);
-  --muted-foreground: oklch(75% 0.03 265);
-  --accent: oklch(88% 0.18 95);
-  --accent-foreground: oklch(15% 0.03 265);
-  --destructive: oklch(60% 0.23 27);
-  --destructive-foreground: oklch(98% 0 0);
-  --border: oklch(5% 0.01 265);
-  --input: oklch(30% 0.05 265);
-  --ring: oklch(88% 0.18 95);
-  --ink: oklch(5% 0.01 265);
-  --xp: oklch(82% 0.2 150);
-  --shadow-comic: 5px 5px 0 0 var(--ink);
-  --shadow-comic-lg: 8px 8px 0 0 var(--ink);
-  --gradient-hero: linear-gradient(90deg, var(--background) 25%, transparent 75%);
-  --gradient-xp: linear-gradient(90deg, var(--primary), var(--accent));
-  --font-comic: Bangers, system-ui, sans-serif;
-  --font-pixel: "Press Start 2P", monospace;
-  --font-sans: "Space Grotesk", system-ui, sans-serif;
+  --radius: 0.75rem;
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --surface: #0f0f12;
+  --card: #111114;
+  --card-foreground: #f4f4f5;
+  --popover: #111114;
+  --popover-foreground: #f4f4f5;
+  --primary: #3b82f6;
+  --primary-foreground: #ffffff;
+  --secondary: #18181b;
+  --secondary-foreground: #e4e4e7;
+  --muted: #18181b;
+  --muted-foreground: #a1a1aa;
+  --accent: #3b82f6;
+  --accent-foreground: #ffffff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: rgba(255, 255, 255, 0.08);
+  --input: rgba(255, 255, 255, 0.1);
+  --ring: #3b82f6;
 }
 
 html {
   scroll-behavior: smooth;
+  color-scheme: dark;
+  background-color: var(--background);
 }
 
 body {
   margin: 0;
   background-color: var(--background);
   color: var(--foreground);
-  font-family: var(--font-sans);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.portfolio-shell {
+/* Offset anchor scrolling for sticky header */
+section[id] {
+  scroll-margin-top: 5rem;
+}
+
+.container-shell {
   width: 100%;
-  padding-inline: clamp(1rem, 3%, 4rem);
+  max-width: 72rem;
+  margin-inline: auto;
+  padding-inline: 1.25rem;
 }
 
-.comic-title {
-  font-family: var(--font-comic);
-  letter-spacing: 0.04em;
-  -webkit-text-stroke: 1.5px var(--ink);
-  text-shadow: 4px 4px 0 var(--ink);
-}
-
-.speech {
-  background: var(--accent);
-  color: var(--accent-foreground);
-  border: 3px solid var(--ink);
-  box-shadow: var(--shadow-comic);
-  position: relative;
-}
-
-.speech:after {
-  content: "";
-  border-style: solid;
-  border-width: 16px 14px 0 0;
-  border-color: var(--ink) transparent transparent transparent;
-  position: absolute;
-  bottom: -16px;
-  left: 28px;
-}
-
-.xp-bar {
-  background: var(--gradient-xp);
-  transform-origin: 0;
-  animation: 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both xp-fill;
-}
-
-.comic-panel {
-  background: var(--card);
-  border: 3px solid var(--ink);
-  box-shadow: var(--shadow-comic);
-  border-radius: var(--radius);
-  transition: transform 0.15s, box-shadow 0.15s;
-}
-
-.comic-hover:hover {
-  box-shadow: var(--shadow-comic-lg);
-  transform: translate(-3px, -3px);
-}
-
-.halftone {
-  background-image: radial-gradient(var(--ink) 1.2px, transparent 1.6px);
-  background-size: 8px 8px;
-}
-
-@supports (color: color-mix(in lab, red, red)) {
-  .halftone {
-    background-image: radial-gradient(
-      color-mix(in oklab, var(--ink) 55%, transparent) 1.2px,
-      transparent 1.6px
-    );
+@media (min-width: 640px) {
+  .container-shell {
+    padding-inline: 1.5rem;
   }
 }
 
-.glitch {
-  animation: 3s step-end infinite glitch;
+@media (min-width: 1024px) {
+  .container-shell {
+    padding-inline: 2rem;
+  }
 }
 
-.blink {
-  animation: 1s step-end infinite blink;
+/* Subtle architectural dot/grid background for hero */
+.hero-grid {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, #000 30%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 25%, #000 30%, transparent 100%);
 }
 
-/* Scroll reveal animations */
+/* Subtle premium card surface */
+.surface-card {
+  background: linear-gradient(180deg, rgba(24, 24, 27, 0.65) 0%, rgba(17, 17, 20, 0.85) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 0.25s ease, background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.surface-card-hover:hover {
+  border-color: rgba(59, 130, 246, 0.35);
+  box-shadow: 0 12px 40px -16px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(59, 130, 246, 0.12);
+}
+
+/* Subtle scroll reveal */
 [data-reveal].reveal-ready {
   opacity: 0;
-  transition: opacity 0.7s, transform 0.7s;
-  transform: translateY(28px);
+  transform: translateY(18px);
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 [data-reveal].reveal-ready.is-visible {
   opacity: 1;
-  transform: none;
+  transform: translateY(0);
 }
 
-/* Signal strip marquee */
-.signal-track {
-  animation: 32s linear infinite signal-run;
-}
-
-.signal-strip:hover .signal-track {
-  animation-play-state: paused;
-}
-
-@keyframes signal-run {
-  to {
-    transform: translate(-50%);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  [data-reveal].reveal-ready {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .animate-ambient-drift,
+  .animate-fade-up,
+  .animate-ping,
+  .animate-pulse {
+    animation: none !important;
   }
 }
 
-/* Scroll cue bounce */
-.scroll-cue {
-  animation: 1.8s ease-in-out infinite scroll-bounce;
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-@keyframes scroll-bounce {
-  50% {
-    transform: translateY(6px);
-  }
+::-webkit-scrollbar-track {
+  background: #09090b;
 }
 
-/* Hero burst explosion */
-.hero-burst {
-  text-align: center;
-  width: 120px;
-  height: 120px;
-  font-family: var(--font-comic);
-  color: var(--accent-foreground);
-  background: var(--accent);
-  clip-path: polygon(
-    50% 0%, 60% 18%, 79% 5%, 80% 28%, 100% 25%, 89% 47%, 100% 62%, 78% 67%,
-    81% 90%, 60% 82%, 50% 100%, 39% 81%, 18% 92%, 22% 68%, 0% 65%, 11% 46%,
-    0% 28%, 23% 27%, 21% 6%, 41% 18%
-  );
-  justify-content: center;
-  align-items: center;
-  font-size: 32px;
-  line-height: 1;
-  animation: 5s ease-in-out infinite burst-rock;
-  position: absolute;
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
 }
 
-@keyframes burst-rock {
-  0%, 100% {
-    transform: rotate(-9deg);
-  }
-  50% {
-    transform: rotate(5deg);
-  }
-}
-
-/* Spider-web corner backgrounds */
-.web-corner {
-  aspect-ratio: 1;
-  opacity: 0.35;
-  pointer-events: none;
-  background: repeating-radial-gradient(
-      circle at 100% 0%,
-      transparent 0 47px,
-      var(--foreground) 48px 49px,
-      transparent 50px 70px
-    ),
-    conic-gradient(
-      from 180deg at 100% 0%,
-      transparent 0deg 12deg,
-      var(--foreground) 12deg 12.5deg,
-      transparent 12.5deg 30deg,
-      var(--foreground) 30deg 30.5deg,
-      transparent 30.5deg 48deg,
-      var(--foreground) 48deg 48.5deg,
-      transparent 48.5deg 66deg,
-      var(--foreground) 66deg 66.5deg,
-      transparent 66.5deg 88deg,
-      var(--foreground) 88deg 88.5deg,
-      transparent 88.5deg
-    );
-  width: min(38%, 450px);
-  position: absolute;
-  top: 0;
-  right: 0;
-}
-
-.web-corner-finale {
-  opacity: 0.18;
-  width: min(55%, 600px);
-}
-
-.mission-finale {
-  background-image: radial-gradient(var(--ink) 1px, transparent 1.5px);
-  background-size: 9px 9px;
-}
-
-@supports (color: color-mix(in lab, red, red)) {
-  .mission-finale {
-    background-image: radial-gradient(
-      color-mix(in oklab, var(--ink) 30%, transparent) 1px,
-      transparent 1.5px
-    );
-  }
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.22);
 }

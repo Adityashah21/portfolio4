@@ -1,172 +1,114 @@
 import React from "react";
 import { SectionHeader } from "./SectionHeader";
-import { Zap, Crosshair, Gamepad2, FileDown } from "lucide-react";
-import { GithubIcon, LinkedinIcon, LeetCodeIcon } from "./icons/SocialIcons";
-import { Button } from "./ui/button";
+import { Server, Layers, Radio, Cpu } from "lucide-react";
+import { PROFILE } from "../data/portfolioContent";
 
-interface AboutSectionProps {
-  projectsCount: number;
-  skillsCount: number;
-  achievementsCount: number;
-  resumeUrl?: string;
-}
+const FOCUS_AREAS = [
+  {
+    icon: Layers,
+    title: "Full-Stack MERN Engineering",
+    description:
+      "End-to-end web platforms built with React.js, Node.js, Express.js, and MongoDB with clean state management and responsive UIs.",
+  },
+  {
+    icon: Server,
+    title: "Backend & API Architecture",
+    description:
+      "Designing RESTful APIs, multi-tenant data isolation, JWT authentication, bcrypt security, and resilient database schemas.",
+  },
+  {
+    icon: Radio,
+    title: "Real-Time & Payments",
+    description:
+      "Implementing low-latency bidirectional messaging with Socket.IO and payment integrations using Razorpay.",
+  },
+  {
+    icon: Cpu,
+    title: "DSA & AI-Powered Apps",
+    description:
+      "Strong grounding in Data Structures & Algorithms (150+ solved) while integrating ML/NLP features into full-stack workflows.",
+  },
+];
 
-export const AboutSection: React.FC<AboutSectionProps> = ({
-  projectsCount,
-  skillsCount,
-  achievementsCount,
-  resumeUrl = "/resume.pdf",
-}) => {
+const KEY_STATS = [
+  { value: "4", label: "Featured Projects" },
+  { value: PROFILE.dsaCount, label: "DSA Problems Solved" },
+  { value: "Top 7", label: "Yukti Hackathon (500+)" },
+  { value: "2027", label: "B.Tech CSE Graduation" },
+];
+
+export const AboutSection: React.FC = () => {
   return (
-    <>
-      {/* Ticker marquee */}
-      <div
-        className="signal-strip overflow-hidden border-y-[3px] border-ink bg-accent py-4 text-accent-foreground select-none"
-        aria-hidden="true"
-      >
-        <div className="signal-track flex w-max items-center gap-10 font-comic text-2xl">
-          {[0, 1, 2, 3].map((idx) => (
-            <span key={idx} className="flex items-center gap-10">
-              <Zap className="size-5" /> FULL-STACK MERN ARCHITECTURE{" "}
-              <Crosshair className="size-5" /> REAL-TIME SOCKET.IO SYSTEMS{" "}
-              <Gamepad2 className="size-5" /> 150+ DSA PROBLEMS SOLVED
-            </span>
-          ))}
-        </div>
-      </div>
-
-      {/* Origin story section */}
-      <section
-        id="about"
-        className="portfolio-shell py-24 md:py-28"
-        data-reveal
-      >
+    <section
+      id="about"
+      className="border-t border-white/[0.06] py-24 md:py-32"
+      data-reveal
+    >
+      <div className="container-shell">
         <SectionHeader
-          issue="THE ORIGIN STORY"
-          title="BEHIND THE CODE"
-          subtitle="Full-Stack Developer (MERN) &amp; B.Tech CSE Student — turning complex engineering challenges into elegant, resilient software."
+          index="01"
+          label="About Me"
+          title="Building software with clarity, structure, and scale."
         />
 
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          {/* Left workbench illustration with comic stamp */}
-          <div className="relative">
-            <img
-              src="/workbench.jpg"
-              width={1536}
-              height={1024}
-              loading="lazy"
-              alt="Comic illustration of an engineering workbench with a laptop, circuits, and a game controller"
-              className="aspect-[3/2] w-full border-[3px] border-ink object-cover shadow-[var(--shadow-comic-lg)]"
-            />
-            <span className="comic-stamp absolute -bottom-5 right-4 rotate-[-6deg] border-[3px] border-ink bg-primary px-5 py-2 font-comic text-3xl text-primary-foreground shadow-[var(--shadow-comic)]">
-              WORK IN PROGRESS!
-            </span>
-          </div>
-
-          {/* Right bio profile */}
-          <div className="pt-6 lg:pt-0">
-            <p className="font-pixel text-[10px] leading-6 text-xp">
-              PLAYER PROFILE / ADITYA SHAH
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+          {/* Editorial narrative */}
+          <div className="space-y-5 text-base leading-8 text-zinc-400">
+            <p className="text-zinc-200 text-lg leading-8 font-normal">
+              I&apos;m Aditya Shah, a B.Tech Computer Science and Engineering student
+              at Greater Noida Institute of Technology (2023–2027), specializing in
+              Full Stack Development with the MERN stack.
             </p>
-            <h3 className="mt-4 font-comic text-4xl">
-              ENGINEERED WITH PRECISION &amp; PASSION.
-            </h3>
-            <p className="mt-5 leading-7 text-muted-foreground">
-              I am Aditya Shah, a Computer Science &amp; Engineering undergraduate at Greater Noida Institute of Technology (&apos;23–&apos;27) and a Full-Stack MERN Developer. I specialize in designing scalable web architectures, event-driven real-time applications with Socket.IO, and secure RESTful services.
+            <p>
+              I enjoy working deep across the stack — from crafting clean, responsive
+              React interfaces to architecting backend services, REST APIs, JWT-based
+              authentication systems, and well-structured databases using MongoDB,
+              Mongoose, and SQL.
             </p>
-            <p className="mt-4 leading-7 text-muted-foreground">
-              With 150+ Data Structures &amp; Algorithms challenges solved and multiple deployed production platforms under my belt, I bridge backend performance with intuitive front-end engineering. This portfolio showcases verified projects, technical competencies, and hackathon milestones.
+            <p>
+              My engineering foundation is reinforced by consistent problem-solving in
+              Data Structures and Algorithms, with {PROFILE.dsaCount} problems solved
+              and an NPTEL Elite + Silver certification from IIT Kanpur. I&apos;m also
+              actively exploring AI-powered full-stack applications that combine
+              practical web platforms with intelligent routing and prediction.
             </p>
 
-            <dl className="mt-7 divide-y divide-border border-y border-border">
-              <div className="flex justify-between gap-4 py-3">
-                <dt className="text-muted-foreground">Class</dt>
-                <dd className="font-bold">Full Stack Developer (MERN)</dd>
-              </div>
-              <div className="flex justify-between gap-4 py-3">
-                <dt className="text-muted-foreground">Guild</dt>
-                <dd className="max-w-[70%] text-right font-bold">
-                  Greater Noida Institute of Tech (CSE &apos;27)
-                </dd>
-              </div>
-              <div className="flex justify-between gap-4 py-3">
-                <dt className="text-muted-foreground">Core Focus</dt>
-                <dd className="font-bold">Web Architectures &amp; Real-Time Systems</dd>
-              </div>
-              <div className="flex justify-between gap-4 py-3">
-                <dt className="text-muted-foreground">DSA Record</dt>
-                <dd className="font-bold">150+ Problems Solved</dd>
-              </div>
-              <div className="flex items-center justify-between gap-4 py-3">
-                <dt className="text-muted-foreground">Equipped Links</dt>
-                <dd className="flex items-center gap-2">
-                  <a
-                    href="https://github.com/Adityashah21"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="border border-ink bg-muted p-1.5 hover:bg-accent hover:text-accent-foreground transition-colors"
-                    title="GitHub"
-                  >
-                    <GithubIcon className="size-3.5" />
-                  </a>
-                  <a
-                    href="https://linkedin.com/in/aditya-shah-80040232a"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="border border-ink bg-muted p-1.5 hover:bg-accent hover:text-accent-foreground transition-colors"
-                    title="LinkedIn"
-                  >
-                    <LinkedinIcon className="size-3.5" />
-                  </a>
-                  <a
-                    href="https://leetcode.com/u/Adityacodes03/"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="border border-ink bg-muted p-1.5 hover:bg-accent hover:text-accent-foreground transition-colors"
-                    title="LeetCode"
-                  >
-                    <LeetCodeIcon className="size-3.5 text-[#FFA116]" />
-                  </a>
-                </dd>
-              </div>
-            </dl>
-
-            <div className="mt-6 flex items-center gap-3">
-              <Button asChild variant="comicYellow" size="sm">
-                <a
-                  href={resumeUrl}
-                  download="Aditya_Shah_Resume.pdf"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <FileDown className="size-4" /> Download Resume
-                </a>
-              </Button>
+            {/* Minimal stats row */}
+            <div className="grid grid-cols-2 gap-4 pt-6 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 border-t border-white/[0.08]">
+              {KEY_STATS.map((stat) => (
+                <div key={stat.label}>
+                  <p className="text-2xl font-semibold tracking-tight text-white">
+                    {stat.value}
+                  </p>
+                  <p className="mt-1 text-xs text-zinc-500 leading-snug">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
             </div>
           </div>
-        </div>
 
-        {/* 3 Stats Banner */}
-        <div className="mt-16 grid grid-cols-3 border-y-[3px] border-ink bg-card py-7">
-          {[
-            { label: "QUESTS", value: projectsCount },
-            { label: "SKILLS", value: skillsCount },
-            { label: "ACHIEVEMENTS", value: achievementsCount },
-          ].map(({ label, value }) => (
-            <div
-              key={label}
-              className="min-w-0 border-r border-border px-2 text-center last:border-0"
-            >
-              <p className="font-comic text-5xl text-accent">
-                {String(value).padStart(2, "0")}
-              </p>
-              <p className="mt-2 font-pixel text-[7px] leading-5 sm:text-[9px]">
-                {label}
-              </p>
-            </div>
-          ))}
+          {/* Focus areas 2x2 grid */}
+          <div className="grid gap-4 sm:grid-cols-2">
+            {FOCUS_AREAS.map(({ icon: Icon, title, description }) => (
+              <div
+                key={title}
+                className="surface-card surface-card-hover rounded-xl p-6"
+              >
+                <div className="mb-4 inline-flex h-10 w-10 items-center justify-center rounded-lg border border-blue-500/20 bg-blue-500/10 text-blue-400">
+                  <Icon className="size-5" />
+                </div>
+                <h3 className="text-base font-medium tracking-tight text-zinc-100">
+                  {title}
+                </h3>
+                <p className="mt-2 text-sm leading-6 text-zinc-400">
+                  {description}
+                </p>
+              </div>
+            ))}
+          </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 };

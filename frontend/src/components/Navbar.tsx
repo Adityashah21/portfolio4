@@ -1,17 +1,53 @@
 import React, { useState, useEffect } from "react";
+import { Menu, X, FileDown } from "lucide-react";
+import { PROFILE } from "../data/portfolioContent";
 
 interface NavbarProps {
-  totalXp: number;
+  resumeUrl?: string;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ totalXp }) => {
+const NAV_ITEMS = [
+  { id: "home", label: "Home", href: "#home" },
+  { id: "about", label: "About", href: "#about" },
+  { id: "skills", label: "Skills", href: "#skills" },
+  { id: "projects", label: "Projects", href: "#projects" },
+  { id: "achievements", label: "Achievements", href: "#achievements" },
+  { id: "contact", label: "Contact", href: "#contact" },
+];
+
+export const Navbar: React.FC<NavbarProps> = ({ resumeUrl = "/resume.pdf" }) => {
+  const [activeSection, setActiveSection] = useState("home");
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
-      const total =
+      const y = window.scrollY;
+      setScrolled(y > 20);
+      const docHeight =
         document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(total > 0 ? (window.scrollY / total) * 100 : 0);
+      setScrollProgress(docHeight > 0 ? Math.min(100, (y / docHeight) * 100) : 0);
+
+      // Update active section based on scroll position
+      const sectionIds = NAV_ITEMS.map((item) => item.id);
+      let current = "home";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 160) {
+            current = id;
+          }
+        }
+      }
+      if (
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 40
+      ) {
+        current = "contact";
+      }
+      setActiveSection(current);
     };
 
     handleScroll();
@@ -23,45 +59,137 @@ export const Navbar: React.FC<NavbarProps> = ({ totalXp }) => {
     };
   }, []);
 
+  const handleLinkClick = () => {
+    setIsMenuOpen(false);
+  };
+
   return (
-    <nav className="sticky top-0 z-30 border-b-[3px] border-ink bg-background/90 backdrop-blur">
+    <header
+      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
+        scrolled || isMenuOpen
+          ? "border-b border-white/[0.08] bg-[#09090b]/85 backdrop-blur-xl"
+          : "border-b border-transparent bg-transparent"
+      }`}
+    >
+      {/* Subtle scroll progress hairline */}
       <div
-        className="absolute bottom-[-3px] left-0 h-[3px] bg-accent transition-[width] duration-100"
+        className="pointer-events-none absolute bottom-0 left-0 h-px bg-gradient-to-r from-blue-500/70 via-blue-400 to-blue-500/70 transition-[width] duration-150"
         style={{ width: `${scrollProgress}%` }}
         aria-hidden="true"
       />
-      <div className="portfolio-shell flex items-center justify-between py-3">
-        <a href="#top" className="comic-title text-2xl text-primary">
-          A.SHAH
+
+      <nav
+        aria-label="Primary navigation"
+        className="container-shell flex h-16 items-center justify-between"
+      >
+        {/* Minimal brand wordmark */}
+        <a
+          href="#home"
+          className="group inline-flex items-center gap-2.5 text-sm font-semibold tracking-tight text-zinc-100 transition-colors hover:text-white"
+        >
+          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] font-mono text-xs font-medium text-blue-400 transition-colors group-hover:border-blue-500/40 group-hover:bg-blue-500/10">
+            {PROFILE.shortName}
+          </span>
+          <span className="hidden sm:inline">{PROFILE.name}</span>
         </a>
-        <div className="hidden gap-6 font-pixel text-[10px] md:flex">
-          <a href="#about" className="hover:text-accent transition-colors">
-            ORIGIN
+
+        {/* Desktop nav links */}
+        <ul className="hidden items-center gap-1 md:flex">
+          {NAV_ITEMS.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <li key={item.id}>
+                <a
+                  href={item.href}
+                  className={`relative rounded-md px-3 py-1.5 text-sm transition-colors duration-200 ${
+                    isActive
+                      ? "text-white font-medium"
+                      : "text-zinc-400 hover:text-zinc-100"
+                  }`}
+                >
+                  {item.label}
+                  {isActive && (
+                    <span
+                      className="absolute inset-x-3 -bottom-[1px] h-px bg-blue-400"
+                      aria-hidden="true"
+                    />
+                  )}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* Right actions */}
+        <div className="flex items-center gap-2">
+          <a
+            href={resumeUrl}
+            download="Aditya_Shah_Resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="hidden h-8 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.03] px-3 text-xs font-medium text-zinc-200 transition-all hover:border-blue-500/40 hover:bg-blue-500/10 hover:text-white sm:inline-flex"
+          >
+            <FileDown className="size-3.5 text-blue-400" />
+            <span>Resume</span>
           </a>
-          <a href="#projects" className="hover:text-accent transition-colors">
-            QUESTS
-          </a>
-          <a href="#skills" className="hover:text-accent transition-colors">
-            SKILLS
-          </a>
-          <a href="#certs" className="hover:text-accent transition-colors">
-            LOOT
-          </a>
-          <a href="#journey" className="hover:text-accent transition-colors">
-            JOURNEY
-          </a>
+
+          <button
+            type="button"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 bg-white/[0.03] text-zinc-300 transition-colors hover:bg-white/[0.07] hover:text-white md:hidden"
+            aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
+            aria-expanded={isMenuOpen}
+            aria-controls="mobile-nav"
+          >
+            {isMenuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+          </button>
         </div>
-        <span className="font-pixel text-[10px] text-xp">
-          XP {totalXp}
-        </span>
-      </div>
-      <div className="flex gap-5 overflow-x-auto border-t border-border px-4 py-3 font-pixel text-[8px] md:hidden">
-        <a href="#about" className="hover:text-accent">ORIGIN</a>
-        <a href="#projects" className="hover:text-accent">QUESTS</a>
-        <a href="#skills" className="hover:text-accent">SKILLS</a>
-        <a href="#certs" className="hover:text-accent">LOOT</a>
-        <a href="#journey" className="hover:text-accent">JOURNEY</a>
-      </div>
-    </nav>
+      </nav>
+
+      {/* Mobile navigation dropdown */}
+      {isMenuOpen && (
+        <div
+          id="mobile-nav"
+          className="border-t border-white/[0.08] bg-[#09090b]/95 backdrop-blur-xl md:hidden"
+        >
+          <ul className="container-shell flex flex-col gap-1 py-4">
+            {NAV_ITEMS.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <li key={item.id}>
+                  <a
+                    href={item.href}
+                    onClick={handleLinkClick}
+                    className={`flex items-center justify-between rounded-lg px-3.5 py-2.5 text-sm transition-colors ${
+                      isActive
+                        ? "bg-blue-500/10 text-blue-400 font-medium"
+                        : "text-zinc-300 hover:bg-white/[0.05] hover:text-white"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {isActive && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
+                    )}
+                  </a>
+                </li>
+              );
+            })}
+            <li className="pt-2 mt-1 border-t border-white/[0.06]">
+              <a
+                href={resumeUrl}
+                download="Aditya_Shah_Resume.pdf"
+                target="_blank"
+                rel="noreferrer"
+                onClick={handleLinkClick}
+                className="flex items-center justify-center gap-2 rounded-lg border border-white/10 bg-white/[0.04] px-3.5 py-2.5 text-sm font-medium text-zinc-100 hover:border-blue-500/40 hover:bg-blue-500/10"
+              >
+                <FileDown className="size-4 text-blue-400" />
+                <span>Download Resume</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      )}
+    </header>
   );
 };

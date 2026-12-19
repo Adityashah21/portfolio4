@@ -7,6 +7,7 @@ export default {
       colors: {
         background: "var(--background)",
         foreground: "var(--foreground)",
+        surface: "var(--surface)",
         card: {
           DEFAULT: "var(--card)",
           foreground: "var(--card-foreground)",
@@ -38,8 +39,6 @@ export default {
         border: "var(--border)",
         input: "var(--input)",
         ring: "var(--ring)",
-        ink: "var(--ink)",
-        xp: "var(--xp)",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -47,41 +46,22 @@ export default {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        sans: ["'Space Grotesk'", "system-ui", "sans-serif"],
-        comic: ["Bangers", "system-ui", "sans-serif"],
-        pixel: ["'Press Start 2P'", "monospace"],
-      },
-      boxShadow: {
-        comic: "var(--shadow-comic)",
-        "comic-lg": "var(--shadow-comic-lg)",
+        sans: ["Inter", "system-ui", "-apple-system", "sans-serif"],
+        mono: ["'JetBrains Mono'", "ui-monospace", "SFMono-Regular", "monospace"],
       },
       keyframes: {
-        "xp-fill": {
-          "0%": { transform: "scaleX(0)" },
-          "100%": { transform: "scaleX(1)" },
+        "fade-up": {
+          "0%": { opacity: "0", transform: "translateY(16px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
         },
-        blink: {
-          "50%": { opacity: "0" },
-        },
-        glitch: {
-          "0%, 92%, 100%": {
-            textShadow: "4px 4px 0 var(--ink)",
-            transform: "none",
-          },
-          "93%": {
-            textShadow: "-4px 0 0 var(--secondary), 4px 0 0 var(--primary)",
-            transform: "translate(2px)",
-          },
-          "96%": {
-            textShadow: "4px 0 0 var(--secondary), -4px 0 0 var(--primary)",
-            transform: "translate(-2px)",
-          },
+        "ambient-drift": {
+          "0%, 100%": { transform: "translate(0px, 0px) scale(1)" },
+          "50%": { transform: "translate(24px, -18px) scale(1.06)" },
         },
       },
       animation: {
-        "xp-fill": "xp-fill 1.4s cubic-bezier(0.2, 0.8, 0.2, 1) both",
-        blink: "blink 1s step-end infinite",
-        glitch: "glitch 3s step-end infinite",
+        "fade-up": "fade-up 0.65s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "ambient-drift": "ambient-drift 18s ease-in-out infinite",
       },
     },
   },

@@ -1,87 +1,96 @@
 import React from "react";
-import { FileDown, Mail, Code2 } from "lucide-react";
+import { FileDown, Mail } from "lucide-react";
 import { GithubIcon, LinkedinIcon, LeetCodeIcon } from "./icons/SocialIcons";
+import { PROFILE } from "../data/portfolioContent";
 
 interface FooterProps {
   onNavigateAdmin?: () => void;
   resumeUrl?: string;
 }
 
-export const Footer: React.FC<FooterProps> = ({ onNavigateAdmin, resumeUrl = "/resume.pdf" }) => {
+export const Footer: React.FC<FooterProps> = ({
+  onNavigateAdmin,
+  resumeUrl = "/resume.pdf",
+}) => {
+  const year = new Date().getFullYear();
+
   return (
-    <footer className="border-t-[3px] border-ink py-12 text-center bg-background">
-      <div className="portfolio-shell mx-auto max-w-4xl">
-        {/* Social, Email & Resume Links */}
-        <div className="mb-8 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="https://github.com/Adityashah21"
-            target="_blank"
-            rel="noreferrer"
-            className="comic-panel comic-hover inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-foreground hover:text-accent transition-colors"
-            title="GitHub Profile"
-          >
-            <GithubIcon className="size-4" />
-            <span>GitHub</span>
-          </a>
-          <a
-            href="https://linkedin.com/in/aditya-shah-80040232a"
-            target="_blank"
-            rel="noreferrer"
-            className="comic-panel comic-hover inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-foreground hover:text-accent transition-colors"
-            title="LinkedIn Profile"
-          >
-            <LinkedinIcon className="size-4 text-[#0077b5]" />
-            <span>LinkedIn</span>
-          </a>
-          <a
-            href="https://leetcode.com/u/Adityacodes03/"
-            target="_blank"
-            rel="noreferrer"
-            className="comic-panel comic-hover inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-foreground hover:text-accent transition-colors"
-            title="LeetCode Profile"
-          >
-            <LeetCodeIcon className="size-4 text-[#FFA116]" />
-            <span>LeetCode</span>
-          </a>
-          <a
-            href="mailto:Adityashahofficial22@gmail.com"
-            className="comic-panel comic-hover inline-flex items-center gap-2 px-4 py-2 text-sm font-bold text-foreground hover:text-accent transition-colors"
-            title="Email Aditya Shah"
-          >
-            <Mail className="size-4 text-accent" />
-            <span>Email</span>
-          </a>
-          <a
-            href={resumeUrl}
-            download="Aditya_Shah_Resume.pdf"
-            target="_blank"
-            rel="noreferrer"
-            className="comic-panel comic-hover inline-flex items-center gap-2 bg-accent text-accent-foreground px-4 py-2 text-sm font-bold transition-colors"
-            title="Download Resume"
-          >
-            <FileDown className="size-4" />
-            <span>Resume (PDF)</span>
-          </a>
+    <footer className="border-t border-white/[0.06] bg-[#09090b] py-12">
+      <div className="container-shell">
+        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+          <div>
+            <p className="text-sm font-semibold tracking-tight text-zinc-100">
+              {PROFILE.name}
+            </p>
+            <p className="mt-1 text-xs text-zinc-500">
+              {PROFILE.title} · {PROFILE.educationShort}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={PROFILE.github}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub"
+              className="text-zinc-500 transition-colors hover:text-zinc-100"
+            >
+              <GithubIcon className="size-4" />
+            </a>
+            <a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LinkedIn"
+              className="text-zinc-500 transition-colors hover:text-zinc-100"
+            >
+              <LinkedinIcon className="size-4" />
+            </a>
+            <a
+              href={PROFILE.leetcode}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LeetCode"
+              className="text-zinc-500 transition-colors hover:text-zinc-100"
+            >
+              <LeetCodeIcon className="size-4" />
+            </a>
+            <a
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Email"
+              className="text-zinc-500 transition-colors hover:text-zinc-100"
+            >
+              <Mail className="size-4" />
+            </a>
+            <span className="h-3.5 w-px bg-white/10" aria-hidden="true" />
+            <a
+              href={resumeUrl}
+              download="Aditya_Shah_Resume.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-400 transition-colors hover:text-white"
+            >
+              <FileDown className="size-3.5 text-blue-400" />
+              <span>Resume</span>
+            </a>
+          </div>
         </div>
 
-        {/* Professional sign-off line */}
-        <p className="font-pixel text-[9px] text-muted-foreground">
-          <Code2 className="mr-2 inline size-4 text-accent" /> ENGINEERED BY ADITYA SHAH · B.TECH CSE &apos;27 · FULL-STACK MERN DEVELOPER
-        </p>
-
-        {/* Admin Link */}
-        <a
-          className="mt-4 inline-block font-pixel text-[8px] text-muted-foreground/50 hover:text-accent cursor-pointer transition-colors"
-          href="/admin"
-          onClick={(e) => {
-            if (onNavigateAdmin) {
-              e.preventDefault();
-              onNavigateAdmin();
-            }
-          }}
-        >
-          ADMIN
-        </a>
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/[0.06] pt-6 text-xs text-zinc-500 sm:flex-row sm:items-center">
+          <p>© {year} {PROFILE.name}. All rights reserved.</p>
+          <a
+            href="/admin"
+            onClick={(e) => {
+              if (onNavigateAdmin) {
+                e.preventDefault();
+                onNavigateAdmin();
+              }
+            }}
+            className="font-mono text-[11px] text-zinc-600 transition-colors hover:text-zinc-300"
+          >
+            Admin
+          </a>
+        </div>
       </div>
     </footer>
   );
