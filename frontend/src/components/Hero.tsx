@@ -159,7 +159,7 @@ export const Hero: React.FC<HeroProps> = ({ resumeUrl = "/resume.pdf" }) => {
                 <div className="flex flex-col gap-0.5 border-b border-white/[0.06] pb-3.5">
                   <dt className="text-zinc-500">problem_solving</dt>
                   <dd className="text-zinc-200">
-                    {PROFILE.dsaCount} DSA problems · NPTEL Elite Silver
+                    {PROFILE.dsaCount} DSA problems · NPTEL DSA Certified
                   </dd>
                 </div>
                 <div className="grid grid-cols-2 gap-4 pt-1 font-sans text-xs text-zinc-400">

@@ -6,6 +6,14 @@ export function getImageUrl(url: string | null | undefined): string {
   if (url.startsWith("http://") || url.startsWith("https://") || url.startsWith("data:")) {
     return url;
   }
+  // Keep static frontend assets served from Vercel's public/ directory relative
+  if (
+    url === "/resume.pdf" ||
+    url.startsWith("/certificates/") ||
+    url.startsWith("/projects/")
+  ) {
+    return url;
+  }
   return `${BASE_URL}${url.startsWith("/") ? "" : "/"}${url}`;
 }
 export const initialPortfolioData: PortfolioData = {
@@ -19,7 +27,7 @@ export const initialPortfolioData: PortfolioData = {
       tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Tailwind CSS", "JWT", "REST APIs"],
       live_url: "https://rescrafted-frontend.vercel.app/",
       repo_url: "https://github.com/Adityashah21/rescrafted_frontend",
-      image_url: null,
+      image_url: "/projects/rescrafted.png",
       sort_order: 1,
       created_at: "2026-10-18T15:38:36.782834+00:00",
     },
@@ -31,7 +39,7 @@ export const initialPortfolioData: PortfolioData = {
       tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Socket.IO", "JWT", "Tailwind CSS"],
       live_url: "https://warmspacefrontend.vercel.app/?v=1",
       repo_url: null,
-      image_url: null,
+      image_url: "/projects/warmspace.png",
       sort_order: 2,
       created_at: "2026-10-18T16:00:00.000000+00:00",
     },
@@ -43,7 +51,7 @@ export const initialPortfolioData: PortfolioData = {
       tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Machine Learning", "REST APIs"],
       live_url: null,
       repo_url: "https://github.com/Adityashah21/Gniot-grievance-system",
-      image_url: null,
+      image_url: "/projects/gniot-grievance.png",
       sort_order: 3,
       created_at: "2026-10-18T17:00:00.000000+00:00",
     },
@@ -55,64 +63,13 @@ export const initialPortfolioData: PortfolioData = {
       tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Python", "scikit-learn", "Razorpay", "JWT"],
       live_url: "https://dine-shop-ai.vercel.app/",
       repo_url: "https://github.com/Adityashah21/Dine-Shop-AI",
-      image_url: null,
+      image_url: "/projects/dine-shop-ai.png",
       sort_order: 4,
       created_at: "2026-10-18T18:00:00.000000+00:00",
     },
   ],
   skills: [],
-  certifications: [
-    {
-      id: "75847c5a-127a-4505-b49b-fc10d53b06db",
-      title: "Web Development for Beginners",
-      issuer: "Simplilearn",
-      issued_on: "Sep 2025",
-      credential_url: null,
-      image_url: "/uploads/Simplilearn_Certificate-1_1792614603000_30203.pdf",
-      sort_order: 1,
-      created_at: "2026-10-21T20:31:37.924Z"
-    },
-    {
-      id: "d325b3c5-83d3-4d98-b0a5-32bc4e576c93",
-      title: "JavaScript for Beginners",
-      issuer: "Simplilearn",
-      issued_on: "Aug 2025",
-      credential_url: null,
-      image_url: "/uploads/Simplilearn_Certificate_1792614714445_396237.pdf",
-      sort_order: 2,
-      created_at: "2026-10-21T20:32:33.380Z"
-    },
-    {
-      id: "886fc41d-8755-4539-a721-fa4587e7dcf8",
-      title: "Programming Fundamentals using Python – Science Graduates – Foundation Program",
-      issuer: "Wingspan",
-      issued_on: "Sep 2024",
-      credential_url: "https://verify.onwingspan.com",
-      image_url: "/uploads/python_1792614762258_897212.pdf",
-      sort_order: 3,
-      created_at: "2026-10-21T20:33:30.008Z"
-    },
-    {
-      id: "ab07102c-2595-42f6-aa56-9ab5a5845dec",
-      title: "Peer Training on Web Development",
-      issuer: "GNIOT CSE-Tech Club & Department of Computer Science and Engineering, Greater Noida Institute of Technology (GNIOT)",
-      issued_on: "Apr 2025",
-      credential_url: null,
-      image_url: "/uploads/PT_certificate_1792614818072_288419.pdf",
-      sort_order: 4,
-      created_at: "2026-10-21T20:35:11.684Z"
-    },
-    {
-      id: "eb122cef-5d2b-4e5c-a9d1-17d17abdb19a",
-      title: "Introduction to Front End Development",
-      issuer: "Simplilearn",
-      issued_on: "Aug 2025",
-      credential_url: null,
-      image_url: null,
-      sort_order: 5,
-      created_at: "2026-10-21T20:37:28.386Z"
-    }
-  ],
+  certifications: [],
   interests: [
     {
       id: "interest-mern",

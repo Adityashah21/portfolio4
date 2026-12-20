@@ -68,7 +68,7 @@ export const AboutSection: React.FC = () => {
             <p>
               My engineering foundation is reinforced by consistent problem-solving in
               Data Structures and Algorithms, with {PROFILE.dsaCount} problems solved
-              and an NPTEL Elite + Silver certification from IIT Kanpur. I&apos;m also
+              and an NPTEL Data Structures and Algorithms certification from IIT Kanpur. I&apos;m also
               actively exploring AI-powered full-stack applications that combine
               practical web platforms with intelligent routing and prediction.
             </p>

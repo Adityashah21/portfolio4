@@ -8,135 +8,12 @@ import { GithubIcon } from "./icons/SocialIcons";
 import {
   ArrowUpRight,
   Check,
-  ShoppingBag,
-  MessageSquareHeart,
-  ShieldCheck,
-  QrCode,
   FolderGit2,
 } from "lucide-react";
 
 interface ProjectsSectionProps {
   projects: Project[];
 }
-
-/**
- * Minimal, bespoke product preview chrome for featured projects when no
- * uploaded screenshot image is attached.
- */
-const ProjectPreviewVisual: React.FC<{
-  type: FeaturedProject["visualType"];
-  title: string;
-}> = ({ type, title }) => {
-  const configs: Record<
-    FeaturedProject["visualType"],
-    {
-      icon: React.ElementType;
-      label: string;
-      rows: { k: string; v: string }[];
-      accentClass: string;
-    }
-  > = {
-    rescrafted: {
-      icon: ShoppingBag,
-      label: "rescrafted-frontend.vercel.app",
-      rows: [
-        { k: "CATALOG", v: "100+ Recycled Listings" },
-        { k: "API LAYER", v: "10+ REST Endpoints · CRUD" },
-        { k: "SECURITY", v: "JWT Session Auth" },
-      ],
-      accentClass: "from-blue-500/20 via-blue-500/5 to-transparent",
-    },
-    warmspace: {
-      icon: MessageSquareHeart,
-      label: "warmspacefrontend.vercel.app",
-      rows: [
-        { k: "REAL-TIME", v: "Socket.IO Two-Way Chat" },
-        { k: "COMMUNITY", v: "Anonymous Posts & Badges" },
-        { k: "FEATURES", v: "Personal Journaling" },
-      ],
-      accentClass: "from-blue-500/20 via-indigo-500/5 to-transparent",
-    },
-    grievance: {
-      icon: ShieldCheck,
-      label: "gniot-grievance-system",
-      rows: [
-        { k: "ACCESS", v: "Student · Officer · Admin" },
-        { k: "AI / NLP", v: "Complaint Analysis & Routing" },
-        { k: "WORKFLOW", v: "Voice Reporting (In Dev)" },
-      ],
-      accentClass: "from-sky-500/20 via-blue-500/5 to-transparent",
-    },
-    dineshop: {
-      icon: QrCode,
-      label: "dine-shop-ai.vercel.app",
-      rows: [
-        { k: "ARCHITECTURE", v: "Multi-Tenant (shopId)" },
-        { k: "ML ENGINE", v: "scikit-learn Demand Model" },
-        { k: "COMMERCE", v: "QR Menus · Razorpay · Live Orders" },
-      ],
-      accentClass: "from-blue-600/20 via-blue-400/5 to-transparent",
-    },
-  };
-
-  const cfg = configs[type];
-  const Icon = cfg.icon;
-
-  return (
-    <div className="relative flex aspect-[16/10] w-full flex-col justify-between overflow-hidden border-b border-white/[0.08] bg-[#0c0c0f] p-5">
-      {/* Soft top radial highlight */}
-      <div
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${cfg.accentClass}`}
-        aria-hidden="true"
-      />
-      {/* Subtle grid */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.25]"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, rgba(255,255,255,0.06) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.06) 1px, transparent 1px)",
-          backgroundSize: "32px 32px",
-        }}
-        aria-hidden="true"
-      />
-
-      {/* Minimal browser top bar */}
-      <div className="relative z-10 flex items-center justify-between rounded-lg border border-white/[0.08] bg-[#131317]/90 px-3 py-2 backdrop-blur-sm">
-        <div className="flex items-center gap-1.5" aria-hidden="true">
-          <span className="h-2 w-2 rounded-full bg-zinc-700" />
-          <span className="h-2 w-2 rounded-full bg-zinc-700" />
-          <span className="h-2 w-2 rounded-full bg-zinc-700" />
-        </div>
-        <span className="truncate px-3 font-mono text-[11px] text-zinc-400">
-          {cfg.label}
-        </span>
-        <Icon className="size-3.5 shrink-0 text-blue-400" />
-      </div>
-
-      {/* Architectural mini summary rows */}
-      <div className="relative z-10 mt-auto space-y-2 rounded-xl border border-white/[0.08] bg-[#111115]/90 p-3.5 backdrop-blur-sm">
-        <div className="flex items-center justify-between border-b border-white/[0.06] pb-2">
-          <span className="text-xs font-medium text-zinc-200 truncate">
-            {title}
-          </span>
-          <span className="font-mono text-[10px] text-blue-400 shrink-0 ml-2">
-            MERN
-          </span>
-        </div>
-        <div className="grid gap-1.5">
-          {cfg.rows.map((row) => (
-            <div
-              key={row.k}
-              className="flex items-center justify-between gap-3 text-[11px]"
-            >
-              <span className="font-mono text-zinc-500 shrink-0">{row.k}</span>
-              <span className="truncate text-zinc-300 text-right">{row.v}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-};
 
 export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) => {
   // Match uploaded screenshots from backend/Admin by project ID or title
@@ -180,34 +57,32 @@ export const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects }) =>
         <div className="grid gap-6 lg:grid-cols-2">
           {FEATURED_PROJECTS.map((project, idx) => {
             const backendMatch = findBackendProject(project);
-            const uploadedImg = backendMatch?.image_url
+            const primaryImg = backendMatch?.image_url
               ? getImageUrl(backendMatch.image_url)
-              : null;
+              : project.imageUrl;
 
             return (
               <article
                 key={project.id}
                 className="surface-card surface-card-hover group flex flex-col overflow-hidden rounded-2xl"
               >
-                {/* Visual header: uploaded screenshot if available, else minimal architecture preview */}
-                {uploadedImg ? (
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-zinc-900">
-                    <img
-                      src={uploadedImg}
-                      alt={`${project.title} screenshot`}
-                      loading="lazy"
-                      className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.02]"
-                      onError={(e) => {
+                {/* Visual header: real project screenshot with clean preview fallback */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/[0.08] bg-[#0c0c0f]">
+                  <img
+                    src={primaryImg}
+                    alt={`${project.title} screenshot`}
+                    loading="lazy"
+                    className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-[1.03]"
+                    onError={(e) => {
+                      if (e.currentTarget.src !== window.location.origin + project.imageUrl) {
+                        e.currentTarget.src = project.imageUrl;
+                      } else {
                         e.currentTarget.style.display = "none";
-                      }}
-                    />
-                  </div>
-                ) : (
-                  <ProjectPreviewVisual
-                    type={project.visualType}
-                    title={project.title}
+                      }
+                    }}
                   />
-                )}
+                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111114]/60 via-transparent to-transparent" aria-hidden="true" />
+                </div>
 
                 {/* Card content */}
                 <div className="flex flex-1 flex-col p-6 sm:p-7">

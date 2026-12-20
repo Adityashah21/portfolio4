@@ -100,6 +100,7 @@ export interface FeaturedProject {
   description: string;
   highlights: string[];
   tech: string[];
+  imageUrl: string;
   liveUrl?: string;
   githubUrl?: string;
   secondaryGithubUrl?: string;
@@ -130,6 +131,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Tailwind CSS",
       "JWT",
     ],
+    imageUrl: "/projects/rescrafted.png",
     liveUrl: "https://rescrafted-frontend.vercel.app/",
     githubUrl: "https://github.com/Adityashah21/rescrafted_frontend",
     secondaryGithubUrl: "https://github.com/Adityashah21/rescrafted_backend",
@@ -158,6 +160,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "JWT",
       "REST APIs",
     ],
+    imageUrl: "/projects/warmspace.png",
     liveUrl: "https://warmspacefrontend.vercel.app/?v=1",
     visualType: "warmspace",
   },
@@ -182,6 +185,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Machine Learning",
       "REST APIs",
     ],
+    imageUrl: "/projects/gniot-grievance.png",
     githubUrl: "https://github.com/Adityashah21/Gniot-grievance-system",
     visualType: "grievance",
   },
@@ -208,6 +212,7 @@ export const FEATURED_PROJECTS: FeaturedProject[] = [
       "Razorpay",
       "JWT",
     ],
+    imageUrl: "/projects/dine-shop-ai.png",
     liveUrl: "https://dine-shop-ai.vercel.app/",
     githubUrl: "https://github.com/Adityashah21/Dine-Shop-AI",
     visualType: "dineshop",
@@ -221,6 +226,8 @@ export interface AchievementItem {
   period: string;
   badge: string;
   description: string;
+  certificateUrl?: string;
+  certificateType?: "pdf" | "image";
   linkUrl?: string;
   linkLabel?: string;
 }
@@ -228,12 +235,25 @@ export interface AchievementItem {
 export const ACHIEVEMENTS: AchievementItem[] = [
   {
     id: "yukti-2024",
-    title: "Yukti Startup Hackathon 2024 — Top 7 Finalist",
-    organization: "Yukti Innovation Initiative",
-    period: "2024",
+    title: "Yukti-NIR Start-up Challenge — 7th Position",
+    organization: "Greater Noida Institute of Technology (GNIOT) · Team The Socio Patrols",
+    period: "Apr 2025 (AY 2024–25)",
     badge: "7th / 500+ Teams",
     description:
-      "Secured 7th position among 500+ competing teams with project DigiShakti. Contributed as a backend developer designing and building REST APIs.",
+      "Secured 7th position in the Yukti Start-up Challenge (Cert No. 27014). Contributed as a backend developer designing and building REST APIs.",
+    certificateUrl: "/certificates/yukti-startup-challenge-2025.jpg",
+    certificateType: "image",
+  },
+  {
+    id: "techclasher-2025",
+    title: "The TechClasher Hackathon — Top 50 Teams",
+    organization: "GNIOT & MANAN · Team IntelliPath",
+    period: "Oct 6–9, 2025",
+    badge: "Top 50 Teams",
+    description:
+      "Recognized among the Top 50 teams at The TechClasher Hackathon organized by GNIOT Engineering College.",
+    certificateUrl: "/certificates/techclasher-hackathon-2025.jpg",
+    certificateType: "image",
   },
   {
     id: "sih-2024-2025",
@@ -246,21 +266,25 @@ export const ACHIEVEMENTS: AchievementItem[] = [
   },
   {
     id: "nptel-dsa",
-    title: "NPTEL Elite + Silver — Data Structures and Algorithms",
-    organization: "IIT Kanpur",
-    period: "Jul – Oct 2023",
-    badge: "Elite Silver",
+    title: "NPTEL Online Certification — Data Structures and Algorithms Design",
+    organization: "IIT Kanpur · Swayam (12-Week Proctored Course)",
+    period: "Jul – Oct 2025",
+    badge: "58% Consolidated",
     description:
-      "Completed the proctored Data Structures and Algorithms certification from IIT Kanpur with Elite + Silver standing.",
+      "Successfully completed the 12-week proctored course from IIT Kanpur (Roll No. NPTEL25CS81S361900181; Assignments 20.19/25, Proctored Exam 37.5/75).",
+    certificateUrl: "/certificates/nptel-dsa-iit-kanpur.pdf",
+    certificateType: "pdf",
   },
   {
     id: "eict-c-programming",
-    title: "C Programming Certification",
-    organization: "E&ICT Academy, IIT Kanpur",
-    period: "Certification",
-    badge: "Certified",
+    title: "Student Development Program on C Programming",
+    organization: "E&ICT Academy, IIT Kanpur (MeitY & IIT Kanpur)",
+    period: "Sep 2024 – Jan 2025",
+    badge: "IIT Kanpur",
     description:
-      "Completed structured programming coursework in C covering core syntax, memory fundamentals, and algorithmic problem solving.",
+      "Completed the structured Student Development Program on C Programming covering core syntax, memory fundamentals, and problem solving (Issued May 14, 2025).",
+    certificateUrl: "/certificates/eict-iit-kanpur-c-programming.pdf",
+    certificateType: "pdf",
   },
   {
     id: "leetcode-dsa",
@@ -272,6 +296,130 @@ export const ACHIEVEMENTS: AchievementItem[] = [
       "Consistent algorithmic practice covering arrays, trees, graphs, dynamic programming, recursion, and greedy strategies.",
     linkUrl: "https://leetcode.com/u/Adityacodes03/",
     linkLabel: "View LeetCode Profile",
+  },
+];
+
+export interface VerifiedCertificate {
+  id: string;
+  title: string;
+  issuer: string;
+  issuedOn: string;
+  fileUrl: string;
+  fileType: "pdf" | "image";
+  credentialCode?: string;
+  verifyUrl?: string;
+}
+
+/**
+ * All 12 verified certificates permanently hosted under /certificates/
+ * so every certificate opens reliably online without ephemeral disk loss.
+ */
+export const VERIFIED_CERTIFICATES: VerifiedCertificate[] = [
+  {
+    id: "cert-yukti-2025",
+    title: "Yukti-NIR Start-up Challenge (7th Position)",
+    issuer: "Greater Noida Institute of Technology (GNIOT)",
+    issuedOn: "Apr 28, 2025",
+    fileUrl: "/certificates/yukti-startup-challenge-2025.jpg",
+    fileType: "image",
+    credentialCode: "Cert No. 27014",
+  },
+  {
+    id: "cert-techclasher-2025",
+    title: "The TechClasher Hackathon — Top 50 Teams",
+    issuer: "GNIOT & MANAN (Team IntelliPath)",
+    issuedOn: "Oct 6–9, 2025",
+    fileUrl: "/certificates/techclasher-hackathon-2025.jpg",
+    fileType: "image",
+  },
+  {
+    id: "cert-nptel-dsa-2025",
+    title: "Data Structures and Algorithms Design",
+    issuer: "NPTEL · IIT Kanpur",
+    issuedOn: "Jul–Oct 2025",
+    fileUrl: "/certificates/nptel-dsa-iit-kanpur.pdf",
+    fileType: "pdf",
+    credentialCode: "NPTEL25CS81S361900181",
+  },
+  {
+    id: "cert-eict-c-2025",
+    title: "Student Development Program on C Programming",
+    issuer: "E&ICT Academy, IIT Kanpur",
+    issuedOn: "May 14, 2025",
+    fileUrl: "/certificates/eict-iit-kanpur-c-programming.pdf",
+    fileType: "pdf",
+  },
+  {
+    id: "cert-ncet-ds-python-2026",
+    title: "NCET Plus — Data Scientist (Python) · Grade B+",
+    issuer: "MyAnatomy / NCET Plus",
+    issuedOn: "Oct 3, 2026",
+    fileUrl: "/certificates/ncet-plus-data-scientist-python.pdf",
+    fileType: "pdf",
+    credentialCode: "59.52% · B+",
+  },
+  {
+    id: "cert-gniot-peer-training",
+    title: "Peer Training on Web Development",
+    issuer: "GNIOT CSE-Tech Club & ACM",
+    issuedOn: "Apr 21–25, 2025",
+    fileUrl: "/certificates/gniot-peer-training-web-dev.pdf",
+    fileType: "pdf",
+    credentialCode: "GNIOT/CSE/TechClub/PT/013",
+  },
+  {
+    id: "cert-simplilearn-web-dev",
+    title: "Web Development for Beginners",
+    issuer: "Simplilearn SkillUP",
+    issuedOn: "Sep 11, 2025",
+    fileUrl: "/certificates/simplilearn-web-development.pdf",
+    fileType: "pdf",
+    credentialCode: "Code: 8958954",
+  },
+  {
+    id: "cert-simplilearn-js",
+    title: "JavaScript for Beginners",
+    issuer: "Simplilearn SkillUP",
+    issuedOn: "Aug 30, 2025",
+    fileUrl: "/certificates/simplilearn-javascript.pdf",
+    fileType: "pdf",
+    credentialCode: "Code: 8885510",
+  },
+  {
+    id: "cert-simplilearn-frontend",
+    title: "Introduction to Front End Development",
+    issuer: "Simplilearn SkillUP",
+    issuedOn: "Aug 29, 2025",
+    fileUrl: "/certificates/simplilearn-intro-frontend.pdf",
+    fileType: "pdf",
+    credentialCode: "Code: 8878050",
+  },
+  {
+    id: "cert-infosys-c",
+    title: "Programming in C",
+    issuer: "Infosys Springboard",
+    issuedOn: "May 20, 2025",
+    fileUrl: "/certificates/infosys-programming-in-c.pdf",
+    fileType: "pdf",
+    verifyUrl: "https://verify.onwingspan.com",
+  },
+  {
+    id: "cert-infosys-next-gen",
+    title: "Next Gen Technologies",
+    issuer: "Infosys Springboard",
+    issuedOn: "May 20, 2025",
+    fileUrl: "/certificates/infosys-next-gen-technologies.pdf",
+    fileType: "pdf",
+    verifyUrl: "https://verify.onwingspan.com",
+  },
+  {
+    id: "cert-infosys-python",
+    title: "Programming Fundamentals using Python — Foundation Program",
+    issuer: "Infosys Springboard",
+    issuedOn: "Sep 25, 2024",
+    fileUrl: "/certificates/infosys-python-fundamentals.pdf",
+    fileType: "pdf",
+    verifyUrl: "https://verify.onwingspan.com",
   },
 ];
 
