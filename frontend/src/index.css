@@ -97,7 +97,7 @@ section[id] {
 
 [data-reveal].reveal-ready.is-visible {
   opacity: 1;
-  transform: translateY(0);
+  transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

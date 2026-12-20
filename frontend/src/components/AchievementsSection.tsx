@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { createPortal } from "react-dom";
 import { Certification } from "../types";
 import { SectionHeader } from "./SectionHeader";
 import {
@@ -337,77 +338,80 @@ export const AchievementsSection: React.FC<AchievementsSectionProps> = ({
         </div>
       </div>
 
-      {/* Inline Certificate Preview Lightbox Modal */}
-      {previewCert && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm sm:p-6"
-          role="dialog"
-          aria-modal="true"
-          aria-label={previewCert.title}
-          onClick={() => setPreviewCert(null)}
-        >
+      {/* Inline Certificate Preview Lightbox Modal (portaled to body so section transforms never clip it) */}
+      {previewCert &&
+        typeof document !== "undefined" &&
+        createPortal(
           <div
-            className="flex h-[88vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#111114] shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm sm:p-6"
+            role="dialog"
+            aria-modal="true"
+            aria-label={previewCert.title}
+            onClick={() => setPreviewCert(null)}
           >
-            {/* Modal Header */}
-            <div className="flex items-center justify-between gap-4 border-b border-white/[0.08] px-5 py-3.5">
-              <div className="min-w-0">
-                <h3 className="truncate text-sm font-semibold text-zinc-100">
-                  {previewCert.title}
-                </h3>
-                <p className="truncate text-xs text-zinc-400">
-                  {previewCert.issuer}
-                </p>
+            <div
+              className="flex max-h-[90dvh] h-[86dvh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/15 bg-[#111114] shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              {/* Modal Header */}
+              <div className="flex shrink-0 items-center justify-between gap-4 border-b border-white/[0.08] px-5 py-3.5">
+                <div className="min-w-0">
+                  <h3 className="truncate text-sm font-semibold text-zinc-100">
+                    {previewCert.title}
+                  </h3>
+                  <p className="truncate text-xs text-zinc-400">
+                    {previewCert.issuer}
+                  </p>
+                </div>
+                <div className="flex shrink-0 items-center gap-2">
+                  <a
+                    href={previewCert.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/[0.09] hover:text-white"
+                  >
+                    <ExternalLink className="size-3.5 text-blue-400" />
+                    <span className="hidden sm:inline">Open in New Tab</span>
+                  </a>
+                  <a
+                    href={previewCert.url}
+                    download
+                    className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/[0.09] hover:text-white"
+                  >
+                    <Download className="size-3.5" />
+                    <span className="hidden sm:inline">Download</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={() => setPreviewCert(null)}
+                    className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-400 transition-colors hover:bg-white/[0.1] hover:text-white"
+                    aria-label="Close preview"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </div>
               </div>
-              <div className="flex shrink-0 items-center gap-2">
-                <a
-                  href={previewCert.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/[0.09] hover:text-white"
-                >
-                  <ExternalLink className="size-3.5 text-blue-400" />
-                  <span className="hidden sm:inline">Open in New Tab</span>
-                </a>
-                <a
-                  href={previewCert.url}
-                  download
-                  className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-3 text-xs font-medium text-zinc-200 transition-colors hover:bg-white/[0.09] hover:text-white"
-                >
-                  <Download className="size-3.5" />
-                  <span className="hidden sm:inline">Download</span>
-                </a>
-                <button
-                  type="button"
-                  onClick={() => setPreviewCert(null)}
-                  className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-400 transition-colors hover:bg-white/[0.1] hover:text-white"
-                  aria-label="Close preview"
-                >
-                  <X className="size-4" />
-                </button>
-              </div>
-            </div>
 
-            {/* Modal Body */}
-            <div className="flex flex-1 items-center justify-center overflow-auto bg-[#09090b] p-2 sm:p-4">
-              {previewCert.type === "pdf" ? (
-                <iframe
-                  src={`${previewCert.url}#toolbar=1`}
-                  title={previewCert.title}
-                  className="h-full w-full rounded-lg border border-white/[0.08] bg-white"
-                />
-              ) : (
-                <img
-                  src={previewCert.url}
-                  alt={previewCert.title}
-                  className="max-h-full max-w-full rounded-lg border border-white/[0.08] object-contain"
-                />
-              )}
+              {/* Modal Body */}
+              <div className="flex min-h-0 flex-1 items-center justify-center overflow-auto bg-[#09090b] p-3 sm:p-5">
+                {previewCert.type === "pdf" ? (
+                  <iframe
+                    src={`${previewCert.url}#toolbar=1`}
+                    title={previewCert.title}
+                    className="h-full w-full rounded-lg border border-white/[0.08] bg-white"
+                  />
+                ) : (
+                  <img
+                    src={previewCert.url}
+                    alt={previewCert.title}
+                    className="max-h-full max-w-full rounded-lg border border-white/[0.08] object-contain"
+                  />
+                )}
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 };
